@@ -130,51 +130,65 @@ else:
             hover=f"Disputam {int(er['shared_clusters'])} produtos exatos (Jaccard {er['jaccard']:.2%})"
         )
 
-    try:
-        import gravis as gv
-        fig_3d = gv.three(
-            G3,
-            graph_height=580,
-            show_menu=False,
-            show_details=False,
-            node_size_data_source="size",
-            use_node_size_normalization=True,
-            node_size_normalization_min=6,
-            node_size_normalization_max=22,
-            edge_size_data_source="size",
-            use_edge_size_normalization=True,
-            edge_size_normalization_min=0.7,
-            edge_size_normalization_max=3.2,
-            show_node_label=True,
-            node_label_data_source="label",
-            node_label_size_factor=0.65,
-            node_hover_neighborhood=True,
-            node_hover_tooltip=True,
-            edge_hover_tooltip=True,
-            zoom_factor=0.85
-        )
-        components.html(fig_3d.to_html(), height=600, scrolling=False)
-    except Exception as e:
-        st.info("Renderizando grafo 3D via Plotly WebGL otimizado.")
-        pos3 = nx.spring_layout(G3, dim=3, seed=42)
-        ex, ey, ez = [], [], []
-        for u, v in G3.edges():
-            ex += [pos3[u][0], pos3[v][0], None]
-            ey += [pos3[u][1], pos3[v][1], None]
-            ez += [pos3[u][2], pos3[v][2], None]
-        fig_fb = go.Figure()
-        fig_fb.add_trace(go.Scatter3d(x=ex, y=ey, z=ez, mode="lines", line=dict(color="#334155", width=1.5), hoverinfo="skip"))
-        fig_fb.add_trace(go.Scatter3d(
-            x=[pos3[n][0] for n in G3.nodes()],
-            y=[pos3[n][1] for n in G3.nodes()],
-            z=[pos3[n][2] for n in G3.nodes()],
-            mode="markers",
-            marker=dict(size=[G3.nodes[n]["size"] for n in G3.nodes()], color=[G3.nodes[n]["color"] for n in G3.nodes()]),
-            text=[G3.nodes[n]["hover"] for n in G3.nodes()],
-            hovertemplate="%{text}<extra></extra>"
-        ))
-        apply_editorial_plotly(fig_fb, height=580, showlegend=False)
-        st.plotly_chart(fig_fb, use_container_width=True)
+    # Renderização 3D em Plotly WebGL de Alta Fidelidade (Design System Dedicado)
+    pos3 = nx.spring_layout(G3, dim=3, seed=42, k=0.15)
+    
+    ex, ey, ez = [], [], []
+    for u, v in G3.edges():
+        ex += [pos3[u][0], pos3[v][0], None]
+        ey += [pos3[u][1], pos3[v][1], None]
+        ez += [pos3[u][2], pos3[v][2], None]
+        
+    fig_3d = go.Figure()
+    
+    # Arestas da teia
+    fig_3d.add_trace(go.Scatter3d(
+        x=ex, y=ey, z=ez,
+        mode="lines",
+        line=dict(color="rgba(56, 189, 248, 0.22)", width=1.5),
+        hoverinfo="skip"
+    ))
+    
+    # Nós (Lojistas)
+    node_x = [pos3[n][0] for n in G3.nodes()]
+    node_y = [pos3[n][1] for n in G3.nodes()]
+    node_z = [pos3[n][2] for n in G3.nodes()]
+    node_colors = [G3.nodes[n]["color"] for n in G3.nodes()]
+    node_sizes = [max(8, G3.nodes[n]["size"] * 2.2) for n in G3.nodes()]
+    node_hover = [G3.nodes[n]["hover"] for n in G3.nodes()]
+    node_labels = [G3.nodes[n]["label"] for n in G3.nodes()]
+    
+    fig_3d.add_trace(go.Scatter3d(
+        x=node_x, y=node_y, z=node_z,
+        mode="markers+text",
+        marker=dict(
+            size=node_sizes,
+            color=node_colors,
+            opacity=0.92,
+            line=dict(color="#ffffff", width=0.8)
+        ),
+        text=node_labels,
+        textposition="top center",
+        textfont=dict(color="#E2E8F0", size=10),
+        hovertext=node_hover,
+        hovertemplate="%{hovertext}<extra></extra>"
+    ))
+    
+    fig_3d.update_layout(
+        scene=dict(
+            xaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False, title=""),
+            yaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False, title=""),
+            zaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False, title=""),
+            bgcolor="#050811"
+        ),
+        paper_bgcolor="#050811",
+        plot_bgcolor="#050811",
+        margin=dict(l=0, r=0, t=0, b=0),
+        height=620,
+        showlegend=False
+    )
+    
+    st.plotly_chart(fig_3d, use_container_width=True)
 
     st.caption(f"Grafo 3D ativo: {G3.number_of_nodes()} lojistas conectados por {G3.number_of_edges()} arestas de disputa direta (≥ {min_shared_3d} produtos em comum).")
 
