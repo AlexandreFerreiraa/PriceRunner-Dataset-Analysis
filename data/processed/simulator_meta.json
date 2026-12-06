@@ -1,0 +1,59 @@
+{
+  "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "categories_ordered": [
+    "Fridge Freezers",
+    "Mobile Phones",
+    "Washing Machines",
+    "CPUs",
+    "Fridges",
+    "TVs",
+    "Dishwashers",
+    "Digital Cameras",
+    "Microwaves",
+    "Freezers"
+  ],
+  "category_umap_centers": {
+    "Fridge Freezers": [
+      13.64013957977295,
+      0.39937248826026917
+    ],
+    "Mobile Phones": [
+      10.347328186035156,
+      9.76846981048584
+    ],
+    "Washing Machines": [
+      6.454674243927002,
+      -6.618381500244141
+    ],
+    "CPUs": [
+      0.3699268400669098,
+      11.01213550567627
+    ],
+    "Fridges": [
+      12.065690994262695,
+      0.5850535035133362
+    ],
+    "TVs": [
+      6.579565048217773,
+      10.346559524536133
+    ],
+    "Dishwashers": [
+      12.560262680053711,
+      -4.5767621994018555
+    ],
+    "Digital Cameras": [
+      10.957045555114746,
+      9.889440536499023
+    ],
+    "Microwaves": [
+      15.509496688842773,
+      6.671546459197998
+    ],
+    "Freezers": [
+      12.97497272491455,
+      -0.7714430093765259
+    ]
+  },
+  "disp_threshold_q75": 0.10960361361503601,
+  "sim_threshold_q75": 0.9828587770462036
+}
