@@ -12,4 +12,5 @@
 !.streamlit/**
 !requirements.txt
 !README.md
+!runtime.txt
 !.gitignore
