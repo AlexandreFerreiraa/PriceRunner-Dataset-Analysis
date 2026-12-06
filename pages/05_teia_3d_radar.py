@@ -3,8 +3,25 @@ import streamlit.components.v1 as components
 import pandas as pd
 import numpy as np
 import networkx as nx
+import sys
+import types
+
+# Shim preventivo robusto para pkg_resources (exigido por gravis em Python 3.11+)
+try:
+    import pkg_resources
+except ImportError:
+    pkg_resources = types.ModuleType('pkg_resources')
+    pkg_resources.get_distribution = lambda package: types.SimpleNamespace(version="1.0.0")
+    pkg_resources.resource_string = lambda package, resource_name: b""
+    pkg_resources.resource_stream = lambda package, resource_name: None
+    pkg_resources.resource_filename = lambda package, resource_name: ""
+    pkg_resources.Requirement = lambda name: name
+    sys.modules['pkg_resources'] = pkg_resources
+
+import gravis as gv
 import plotly.express as px
 import plotly.graph_objects as go
+
 
 
 from components.data_loader import load_table, load_category_colors, apply_editorial_plotly
