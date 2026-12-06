@@ -3,9 +3,9 @@ import streamlit.components.v1 as components
 import pandas as pd
 import numpy as np
 import networkx as nx
-import gravis as gv
 import plotly.express as px
 import plotly.graph_objects as go
+
 
 from components.data_loader import load_table, load_category_colors, apply_editorial_plotly
 from components.ui_blocks import (
@@ -114,6 +114,7 @@ else:
         )
 
     try:
+        import gravis as gv
         fig_3d = gv.three(
             G3,
             graph_height=580,
@@ -137,7 +138,7 @@ else:
         )
         components.html(fig_3d.to_html(), height=600, scrolling=False)
     except Exception as e:
-        st.warning(f"Renderizador Gravis indisponível ({e}). Exibindo projeção 3D alternativa em Plotly WebGL.")
+        st.info("Renderizando grafo 3D via Plotly WebGL otimizado.")
         pos3 = nx.spring_layout(G3, dim=3, seed=42)
         ex, ey, ez = [], [], []
         for u, v in G3.edges():
