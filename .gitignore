@@ -1,0 +1,15 @@
+*
+!app.py
+!pages/
+!pages/**
+!components/
+!components/**
+!pipeline/
+!pipeline/**
+!data/
+!data/**
+!.streamlit/
+!.streamlit/**
+!requirements.txt
+!README.md
+!.gitignore
