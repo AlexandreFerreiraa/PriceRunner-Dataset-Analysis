@@ -1,5 +1,9 @@
 # 🛰️ PriceRunner Dataset Analysis: Estatística Aplicada a Negócios
 
+> **🌐 Acesso Direto à Aplicação Web (Streamlit Cloud):** [Clique aqui para acessar o app ao vivo](https://pricerunner-dataset-analysis-u7sjmxzg4wtgbzztl9skhw.streamlit.app/?utm_source=chatgpt.com)
+
+
+
 Uma aplicação analítica de Data Science e MLOps desenvolvida em Streamlit para explorar um dataset tabular enxuto de e-commerce por meio de ferramentas de **Data Visualization** e **Análise Exploratória de Dados (EDA) de última geração**, entregando um produto dinâmico, interativo e autônomo.
 
 ---
