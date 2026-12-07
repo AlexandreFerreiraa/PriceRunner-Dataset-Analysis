@@ -1,4 +1,4 @@
-# 🛰️ PriceRunner Dataset Analysis: Inteligência Competitiva e EDA Moderna em E-Commerce
+# 🛰️ PriceRunner Dataset Analysis: Estatística Aplicada a Negócios
 
 Uma aplicação analítica de Data Science e MLOps desenvolvida em Streamlit para explorar um dataset tabular enxuto de e-commerce por meio de ferramentas de **Data Visualization** e **Análise Exploratória de Dados (EDA) de última geração**, entregando um produto dinâmico, interativo e autônomo.
 
