@@ -135,7 +135,7 @@ else:
     try:
         from pyvis.network import Network
         net = Network(height="600px", width="100%", bgcolor="#050811", font_color="#E2E8F0", directed=False)
-        net.barnes_hut(gravity=-3500, central_gravity=0.3, spring_length=110, spring_constant=0.04, damping=0.09, avoid_overlap=0.1)
+        net.barnes_hut(gravity=-3500, central_gravity=0.3, spring_length=110, avoid_overlap=0.1)
         
         for node, data in G3.nodes(data=True):
             net.add_node(
