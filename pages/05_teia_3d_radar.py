@@ -130,65 +130,60 @@ else:
             hover=f"Disputam {int(er['shared_clusters'])} produtos exatos (Jaccard {er['jaccard']:.2%})"
         )
 
-    # Renderização 3D em Plotly WebGL de Alta Fidelidade com maior dispersão espacial
-    pos3 = nx.spring_layout(G3, dim=3, seed=42, k=0.45, iterations=120)
-    
-    ex, ey, ez = [], [], []
-    for u, v in G3.edges():
-        ex += [pos3[u][0], pos3[v][0], None]
-        ey += [pos3[u][1], pos3[v][1], None]
-        ez += [pos3[u][2], pos3[v][2], None]
+    # Renderização de Rede Interativa com Física em Tempo Real (PyVis / Vis.js)
+    # Permite arrastar os vértices e ver o restante se mover dinamicamente como molas.
+    try:
+        from pyvis.network import Network
+        net = Network(height="600px", width="100%", bgcolor="#050811", font_color="#E2E8F0", directed=False)
+        net.barnes_hut(gravity=-3500, central_gravity=0.3, spring_length=110, spring_constant=0.04, damping=0.09, avoid_overlap=0.1)
         
-    fig_3d = go.Figure()
-    
-    # Arestas da teia
-    fig_3d.add_trace(go.Scatter3d(
-        x=ex, y=ey, z=ez,
-        mode="lines",
-        line=dict(color="rgba(56, 189, 248, 0.22)", width=1.5),
-        hoverinfo="skip"
-    ))
-    
-    # Nós (Lojistas)
-    node_x = [pos3[n][0] for n in G3.nodes()]
-    node_y = [pos3[n][1] for n in G3.nodes()]
-    node_z = [pos3[n][2] for n in G3.nodes()]
-    node_colors = [G3.nodes[n]["color"] for n in G3.nodes()]
-    node_sizes = [max(8, G3.nodes[n]["size"] * 2.2) for n in G3.nodes()]
-    node_hover = [G3.nodes[n]["hover"] for n in G3.nodes()]
-    node_labels = [G3.nodes[n]["label"] for n in G3.nodes()]
-    
-    fig_3d.add_trace(go.Scatter3d(
-        x=node_x, y=node_y, z=node_z,
-        mode="markers+text",
-        marker=dict(
-            size=node_sizes,
-            color=node_colors,
-            opacity=0.92,
-            line=dict(color="#ffffff", width=0.8)
-        ),
-        text=node_labels,
-        textposition="top center",
-        textfont=dict(color="#E2E8F0", size=10),
-        hovertext=node_hover,
-        hovertemplate="%{hovertext}<extra></extra>"
-    ))
-    
-    fig_3d.update_layout(
-        scene=dict(
-            xaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False, title=""),
-            yaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False, title=""),
-            zaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False, title=""),
-            bgcolor="#050811"
-        ),
-        paper_bgcolor="#050811",
-        plot_bgcolor="#050811",
-        margin=dict(l=0, r=0, t=0, b=0),
-        height=620,
-        showlegend=False
-    )
-    
-    st.plotly_chart(fig_3d, use_container_width=True)
+        for node, data in G3.nodes(data=True):
+            net.add_node(
+                node,
+                label=data.get("label", node),
+                color=data.get("color", "#38BDF8"),
+                size=float(data.get("size", 10)) * 2.2,
+                title=data.get("hover", "")
+            )
+            
+        for u, v, data in G3.edges(data=True):
+            net.add_edge(
+                u, v,
+                value=float(data.get("size", 1)),
+                color="#334155",
+                title=data.get("hover", "")
+            )
+            
+        html_content = net.generate_html()
+        components.html(html_content, height=620, scrolling=False)
+    except Exception as e:
+        st.info(f"Renderizando rede interativa (Fallback): {e}")
+        # Fallback de segurança se pyvis falhar
+        pos3 = nx.spring_layout(G3, dim=3, seed=42, k=0.45, iterations=120)
+        ex, ey, ez = [], [], []
+        for u, v in G3.edges():
+            ex += [pos3[u][0], pos3[v][0], None]
+            ey += [pos3[u][1], pos3[v][1], None]
+            ez += [pos3[u][2], pos3[v][2], None]
+        fig_3d = go.Figure()
+        fig_3d.add_trace(go.Scatter3d(x=ex, y=ey, z=ez, mode="lines", line=dict(color="rgba(56, 189, 248, 0.22)", width=1.5), hoverinfo="skip"))
+        fig_3d.add_trace(go.Scatter3d(
+            x=[pos3[n][0] for n in G3.nodes()],
+            y=[pos3[n][1] for n in G3.nodes()],
+            z=[pos3[n][2] for n in G3.nodes()],
+            mode="markers+text",
+            marker=dict(size=[max(8, G3.nodes[n]["size"] * 2.2) for n in G3.nodes()], color=[G3.nodes[n]["color"] for n in G3.nodes()], opacity=0.92),
+            text=[G3.nodes[n]["label"] for n in G3.nodes()],
+            textposition="top center",
+            textfont=dict(color="#E2E8F0", size=10),
+            hovertext=[G3.nodes[n]["hover"] for n in G3.nodes()],
+            hovertemplate="%{hovertext}<extra></extra>"
+        ))
+        fig_3d.update_layout(
+            scene=dict(xaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False), yaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False), zaxis=dict(showbackground=False, showgrid=False, zeroline=False, showticklabels=False), bgcolor="#050811"),
+            paper_bgcolor="#050811", plot_bgcolor="#050811", margin=dict(l=0, r=0, t=0, b=0), height=620, showlegend=False
+        )
+        st.plotly_chart(fig_3d, use_container_width=True)
 
     st.caption(f"Grafo 3D ativo: {G3.number_of_nodes()} lojistas conectados por {G3.number_of_edges()} arestas de disputa direta (≥ {min_shared_3d} produtos em comum).")
 
