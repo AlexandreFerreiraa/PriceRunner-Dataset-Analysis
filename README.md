@@ -35,16 +35,15 @@ Cada pergunta de negócio foi pareada com uma técnica visual desenhada especifi
 
 ## 🗺️ Estrutura da Aplicação (Multipage Streamlit)
 
-| Capítulo | Foco Analítico | Destaques Visuais |
+| Capítulo / Seção | Foco Analítico | Destaques Visuais |
 | :--- | :--- | :--- |
-| **00 • Visão Geral & Guia** | Saúde do catálogo e auditoria de gabarito | KPIs interativos, panorama das 10 categorias e detector de colisões. |
-| **01 • Hierarquia & Marcas** | Concentração e *Brand Equity* | Sunburst, Curva de Lorenz + Gini e Sankey de capilaridade. |
-| **02 • Geografia & Tribos** | *Market Basket Analysis* de lojistas | Heatmap de Lift, UpSet Plot de tribos e ranking de pontes (*Betweenness*). |
-| **03 • Raio-X Sintático** | Maturidade linguística e qualidade | Barras divergentes e Anatomista de Títulos colorido. |
-| **04 • Forense de Clones** | Redes sindicadas e estilometria de ERP | Grafo de ilhas de clonagem e comparador *GitHub Diff*. |
-| **05 • Teia & Radar** | Rivalidade em rede e assimetria | Grafo interativo com física (PyVis) e Radar *Davi vs. Golias*. |
-| **06 • Galáxia & Estresse** | Espaço semântico neural e falhas | Mapa estelar WebGL com busca luminosa e diagnóstico de estresse. |
-| **07 • Simulador Neural** | Inferência ao vivo sobre novos títulos | Bússola UMAP e termômetro de concorrência em tempo real. |
+| **PriceRunner Dataset** | Saúde do catálogo e auditoria de gabarito | KPIs interativos, panorama das 10 categorias e detector de colisões. |
+| **Análise de Marketplace** | Concentração e *Brand Equity* | Sunburst, Curva de Lorenz + Gini e Sankey de capilaridade. |
+| **Análise Setorial** | *Market Basket Analysis* de lojistas | Heatmap de Lift, UpSet Plot de tribos e ranking de pontes (*Betweenness*). |
+| **Análise Textual de Vendas** | Maturidade linguística e qualidade | Barras divergentes e Anatomista de Títulos colorido. |
+| **Análise de Clones** | Redes sindicadas e estilometria de ERP | Grafo de ilhas de clonagem e comparador *GitHub Diff*. |
+| **Grafo Lojistas** | Rivalidade em rede e assimetria | Grafo interativo com física (PyVis) e Radar *Davi vs. Golias*. |
+| **Análise Semântica** | Espaço semântico neural e falhas | Mapa estelar WebGL com busca luminosa e diagnóstico de estresse. |
 
 ---
 
