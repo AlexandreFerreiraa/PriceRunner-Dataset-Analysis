@@ -1,6 +1,6 @@
 # 🛰️ PriceRunner Dataset Analysis: Estatística Aplicada a Negócios
 
-> **[🌐 Acesso Direto à Aplicação Web (Streamlit Cloud)](https://pricerunner-dataset-analysis-u7sjmxzg4wtgbzztl9skhw.streamlit.app/?utm_source=chatgpt.com)**
+> 🌐 **[Acesso Direto à Aplicação Web (Streamlit Cloud)](https://pricerunner-dataset-analysis-u7sjmxzg4wtgbzztl9skhw.streamlit.app/?utm_source=chatgpt.com)**
 
 
 
