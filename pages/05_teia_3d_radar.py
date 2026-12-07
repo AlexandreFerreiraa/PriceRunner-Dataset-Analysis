@@ -130,8 +130,8 @@ else:
             hover=f"Disputam {int(er['shared_clusters'])} produtos exatos (Jaccard {er['jaccard']:.2%})"
         )
 
-    # Renderização 3D em Plotly WebGL de Alta Fidelidade (Design System Dedicado)
-    pos3 = nx.spring_layout(G3, dim=3, seed=42, k=0.15)
+    # Renderização 3D em Plotly WebGL de Alta Fidelidade com maior dispersão espacial
+    pos3 = nx.spring_layout(G3, dim=3, seed=42, k=0.45, iterations=120)
     
     ex, ey, ez = [], [], []
     for u, v in G3.edges():
